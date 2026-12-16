@@ -8,6 +8,13 @@ Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- The Corona, Dane, Matrix, Tioga, and Tuolumne machine pipelines load an
+  optional job-level `MODULE_LIST` before launching `job_cmd` through the
+  scheduler. Commands that manage their own module environment can leave the
+  variable unset.
+
 ## [2026.6.0]
 
 ### Added
