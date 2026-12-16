@@ -124,6 +124,38 @@ Scheduler-Specific Inputs
      - No
      - Shared allocation name (default: "ALLOC_${CI_PIPELINE_ID}")
 
+Optional Module Environment
+===========================
+
+The machine pipelines recognize the optional job variable ``MODULE_LIST``.
+When it is non-empty, Shared CI initializes Lmod if necessary and loads the
+listed modules in the CI shell immediately before launching ``job_cmd`` through
+``srun`` or ``flux batch``. The scheduled command and its child processes
+inherit the resulting environment.
+
+Set a whitespace-separated list of module names in the job that needs them:
+
+.. code-block:: yaml
+
+   rocm-build:
+     extends: .job_on_corona
+     variables:
+       MODULE_LIST: "rocm/6.4.3 cmake/3.25.2"
+
+Leave ``MODULE_LIST`` unset when no modules are required or when ``job_cmd``
+already loads and manages its own modules. The variable is for module names,
+not arbitrary shell commands.
+
+The generated reproducer includes the same Lmod initialization and module-load
+command. Export ``MODULE_LIST`` from the project's reproducer-variable hook so
+that a copied reproducer retains the job's value:
+
+.. code-block:: yaml
+
+   .reproducer_vars:
+     script:
+       - echo "export MODULE_LIST=\"${MODULE_LIST}\""
+
 Common Exported Templates
 ==========================
 

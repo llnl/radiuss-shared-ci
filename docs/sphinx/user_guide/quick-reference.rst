@@ -114,6 +114,23 @@ Set these in ``.gitlab-ci.yml`` or ``.gitlab/custom-variables.yml``:
      - How to handle submodules
      - ``recursive`` or ``none``
 
+Job Environment Variables
+=========================
+
+Set these on individual jobs in ``.gitlab/jobs/<machine>.yml``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 50 20
+
+   * - Variable
+     - Description
+     - Example
+   * - ``MODULE_LIST``
+     - Optional whitespace-separated modules loaded before the scheduler
+       launches ``JOB_CMD``. Leave unset if ``JOB_CMD`` manages modules itself.
+     - ``"rocm/6.4.3 cmake/3.25.2"``
+
 .. _machine-control-variables:
 
 Machine Control Variables
